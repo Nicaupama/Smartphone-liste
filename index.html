@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android Archive EU — Catalogue technique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12241E; --ink-soft:#3E5850;
+  --paper:#F1F4EE; --panel:#FFFFFF;
+  --line:#CBD5C7; --line-soft:#DEE5DA;
+  --copper:#B5651D; --copper-soft:#E7C7A6;
+  --solder:#2A6E4F; --solder-soft:#CFE3D6;
+  --amber:#C8891F;
+  --danger:#A13A2E;
+  --mono:'JetBrains Mono',monospace;
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --radius:2px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:15px; line-height:1.5;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size:28px 28px;
+  background-position:-1px -1px;
+}
+a{color:var(--copper);}
+::selection{background:var(--copper-soft);}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+
+/* HEADER */
+header.top{border-bottom:2px solid var(--ink); background:var(--paper); padding:26px 0 18px;}
+.top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+.brandmark{display:flex; align-items:center; gap:10px;}
+.brandmark .dot{width:12px; height:12px; background:var(--solder); border-radius:50%; box-shadow:0 0 0 3px var(--solder-soft);}
+h1{font-family:var(--display); font-size:clamp(28px,5vw,44px); font-weight:700; margin:6px 0 4px; letter-spacing:-0.02em;}
+.sub{font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em;}
+.stamp{
+  font-family:var(--mono); font-size:11.5px; border:1.5px solid var(--ink); padding:8px 12px;
+  text-align:right; line-height:1.6; white-space:nowrap; transform:rotate(1deg);
+}
+.stamp b{color:var(--copper);}
+.statbar{display:flex; gap:22px; margin-top:16px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);}
+.statbar strong{color:var(--ink); font-size:15px; display:block; font-family:var(--display);}
+
+/* FILTERS */
+.filters{background:var(--panel); border:1.5px solid var(--ink); margin:22px 0; padding:16px 18px;}
+.filters-title{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:10px;}
+.frow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;}
+.frow:last-child{margin-bottom:0;}
+.chip{
+  font-family:var(--mono); font-size:12.5px; padding:5px 11px; border:1px solid var(--line);
+  background:var(--paper); cursor:pointer; color:var(--ink-soft); user-select:none; transition:all .12s;
+}
+.chip:hover{border-color:var(--ink-soft);}
+.chip.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+input[type=text], select{
+  font-family:var(--body); font-size:14px; padding:8px 10px; border:1px solid var(--line);
+  background:var(--paper); color:var(--ink);
+}
+input[type=text]{flex:1; min-width:180px;}
+input[type=text]:focus, select:focus, .chip:focus-visible, .card:focus-visible, .btn:focus-visible{outline:2px solid var(--copper); outline-offset:1px;}
+.flabel{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); text-transform:uppercase;}
+
+/* GRID */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin:20px 0;}
+.card{
+  background:var(--panel); border:1px solid var(--line); position:relative; cursor:pointer;
+  padding:16px 14px 14px; transition:transform .12s, box-shadow .12s, border-color .12s;
+  animation:rise .3s ease backwards;
+}
+@media (prefers-reduced-motion: reduce){ .card{animation:none;} }
+@keyframes rise{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+.card:hover{transform:translateY(-2px); border-color:var(--ink); box-shadow:3px 3px 0 var(--line);}
+.card::before{
+  content:''; position:absolute; top:0; right:0; width:0; height:0;
+  border-style:solid; border-width:0 16px 16px 0; border-color:transparent var(--line) transparent transparent;
+}
+.card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;}
+.eyebrow{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--copper);}
+.year{font-family:var(--mono); font-size:11px; color:var(--ink-soft);}
+.card h3{font-family:var(--display); font-size:18px; margin:0 0 8px; line-height:1.2;}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase; padding:2px 7px; border:1px solid var(--solder); color:var(--solder); margin-bottom:10px;}
+.tag.pliable{border-color:var(--copper); color:var(--copper);}
+.tag.gaming{border-color:var(--danger); color:var(--danger);}
+
+.signal{display:flex; gap:10px; margin:10px 0; padding-top:10px; border-top:1px dashed var(--line);}
+.signal-metric{display:flex; flex-direction:column; align-items:center; gap:4px;}
+.signal-label{font-family:var(--mono); font-size:9px; color:var(--ink-soft); letter-spacing:.05em;}
+.signal-bars{display:flex; align-items:flex-end; gap:1.5px; height:16px;}
+.signal-bars .bar{width:3px; background:var(--line); border-radius:1px;}
+.signal-bars .bar:nth-child(1){height:5px;} .signal-bars .bar:nth-child(2){height:8px;}
+.signal-bars .bar:nth-child(3){height:11px;} .signal-bars .bar:nth-child(4){height:14px;}
+.signal-bars .bar:nth-child(5){height:17px; margin-top:-1px;}
+.signal-bars .bar.filled{background:var(--solder);}
+
+.card-foot{display:flex; justify-content:space-between; align-items:center; margin-top:10px;}
+.price{font-family:var(--display); font-weight:700; font-size:15px;}
+.status{font-family:var(--mono); font-size:10px; text-transform:uppercase; color:var(--ink-soft);}
+.status.disp{color:var(--solder);}
+
+.empty{grid-column:1/-1; text-align:center; padding:50px 20px; font-family:var(--mono); color:var(--ink-soft);}
+
+/* MODAL */
+.backdrop{position:fixed; inset:0; background:rgba(18,36,30,.55); display:none; align-items:flex-start; justify-content:center; padding:30px 16px; overflow-y:auto; z-index:50;}
+.backdrop.open{display:flex;}
+.modal{background:var(--panel); border:2px solid var(--ink); max-width:620px; width:100%; padding:26px 24px 22px; animation:pop .16s ease;}
+@keyframes pop{from{opacity:0; transform:scale(.98);} to{opacity:1; transform:scale(1);}}
+.modal-head{display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1.5px solid var(--ink); padding-bottom:12px; margin-bottom:14px;}
+.modal-head h2{font-family:var(--display); font-size:24px; margin:2px 0;}
+.modal-close{background:none; border:1px solid var(--ink); width:30px; height:30px; cursor:pointer; font-size:16px; line-height:1;}
+.spec{display:grid; grid-template-columns:120px 1fr; gap:4px 12px; font-size:14px; padding:6px 0; border-bottom:1px solid var(--line-soft);}
+.spec dt{font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--ink-soft); align-self:start; padding-top:1px;}
+.spec dd{margin:0;}
+.modal-note{margin-top:12px; padding:10px 12px; background:var(--paper); border-left:3px solid var(--amber); font-size:13px; color:var(--ink-soft);}
+
+/* DETECT PANEL */
+.detect{background:var(--ink); color:var(--paper); padding:24px 22px; margin:34px 0 20px; border:1.5px solid var(--ink);}
+.detect h2{font-family:var(--display); font-size:20px; margin:0 0 6px;}
+.detect p{color:#B9C7C0; font-size:13.5px; margin:0 0 16px; max-width:640px;}
+.detect-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.detect select{background:#1C332B; color:var(--paper); border-color:#3E5850;}
+.btn{
+  font-family:var(--mono); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em;
+  padding:9px 16px; border:1.5px solid var(--amber); background:transparent; color:var(--amber);
+  cursor:pointer; transition:all .12s;
+}
+.btn:hover{background:var(--amber); color:var(--ink);}
+.btn:disabled{opacity:.5; cursor:wait;}
+.btn-add{border-color:var(--solder-soft); color:var(--solder-soft); font-size:11px; padding:5px 10px;}
+.btn-add:hover{background:var(--solder-soft); color:var(--ink);}
+.detect-results{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+.result-card{background:#1C332B; border:1px solid #3E5850; padding:12px 14px; font-size:13px;}
+.result-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px;}
+.result-top b{font-family:var(--display); font-size:15px;}
+.result-meta{color:#B9C7C0; font-size:12px; margin:4px 0;}
+.result-src{color:#8FA69B; font-size:11px; font-family:var(--mono);}
+.detect-status{font-family:var(--mono); font-size:12.5px; color:#B9C7C0; margin-top:12px;}
+.saved-list{font-family:var(--mono); font-size:12px; color:#B9C7C0; margin-top:14px;}
+
+/* AGENT */
+.agent-head{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;}
+.switch{position:relative; display:inline-block; width:38px; height:21px; flex-shrink:0;}
+.switch input{opacity:0; width:0; height:0;}
+.switch-track{position:absolute; inset:0; background:#3E5850; cursor:pointer; transition:.15s; border-radius:11px;}
+.switch-track::before{content:''; position:absolute; width:15px; height:15px; left:3px; top:3px; background:#B9C7C0; transition:.15s; border-radius:50%;}
+.switch input:checked + .switch-track{background:var(--solder);}
+.switch input:checked + .switch-track::before{transform:translateX(17px); background:var(--paper);}
+.switch-label{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12px; color:var(--paper); cursor:pointer;}
+.agent-status{font-family:var(--mono); font-size:12.5px; color:#B9C7C0; margin:14px 0 4px; line-height:1.7;}
+.agent-status b{color:var(--paper);}
+.agent-log{margin-top:14px; max-height:150px; overflow-y:auto; border-top:1px solid #3E5850; padding-top:8px;}
+.log-row{font-family:var(--mono); font-size:11.5px; color:#8FA69B; padding:3px 0; display:flex; gap:8px;}
+.log-row .lt{color:#5E7A70; flex-shrink:0;}
+.tag.agent{border-color:var(--amber); color:var(--amber); margin-left:6px;}
+
+footer{border-top:1.5px solid var(--ink); padding:20px 0 40px; font-size:12.5px; color:var(--ink-soft);}
+footer p{max-width:760px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <div class="brandmark"><span class="dot"></span><span class="sub">Fiche technique — édition Europe</span></div>
+        <h1>Android Archive EU</h1>
+        <div class="sub">Smartphones Android commercialisés en Europe · 2018 → 2026</div>
+      </div>
+      <div class="stamp">RÉV. <b>2026.08</b><br>SOURCE : PUBLIQUE<br>USAGE : LIBRE</div>
+    </div>
+    <div class="statbar" id="statbar"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="filters">
+    <div class="filters-title">Filtrer le catalogue</div>
+    <div class="frow">
+      <span class="flabel">Marque</span>
+      <div id="brandChips" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">Catégorie</span>
+      <div id="catChips" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+    <div class="frow">
+      <span class="flabel">Année</span>
+      <select id="yearMin"></select>
+      <span style="color:var(--ink-soft)">→</span>
+      <select id="yearMax"></select>
+      <span class="flabel" style="margin-left:14px;">Trier</span>
+      <select id="sortSel">
+        <option value="date-desc">Plus récent d'abord</option>
+        <option value="date-asc">Plus ancien d'abord</option>
+        <option value="prix-asc">Prix croissant</option>
+        <option value="prix-desc">Prix décroissant</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Rechercher un modèle, une puce…">
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="detect">
+    <div class="agent-head">
+      <div>
+        <h2>🤖 Agent local — veille des nouveautés</h2>
+        <p>Tourne dans cette page : il interroge le web, marque après marque à tour de rôle, et ajoute lui-même au catalogue ce qu'il n'a pas déjà. Il se déclenche à l'ouverture de la page si la dernière vérification date d'assez longtemps, puis vérifie à nouveau à intervalle régulier <b>tant que cet onglet reste ouvert</b>. Il ne tourne pas quand le navigateur est fermé — aucun site statique ne le peut vraiment ; ferme puis rouvre la page et il rattrapera son retard.</p>
+      </div>
+      <label class="switch-label"><span class="switch"><input type="checkbox" id="agentToggle" checked><span class="switch-track"></span></span> Agent actif</label>
+    </div>
+    <div class="detect-row">
+      <span class="flabel">Vérifier</span>
+      <select id="agentInterval">
+        <option value="6">toutes les 6h</option>
+        <option value="12" selected>toutes les 12h</option>
+        <option value="24">toutes les 24h</option>
+        <option value="0">à l'ouverture uniquement</option>
+      </select>
+      <select id="brandTarget"><option value="">→ prochaine marque (rotation)</option></select>
+      <button class="btn" id="detectBtn">Forcer une vérification</button>
+    </div>
+    <div class="agent-status" id="agentStatus"></div>
+    <div class="detect-results" id="detectResults"></div>
+    <div class="agent-log" id="agentLog"></div>
+  </section>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="modal" id="modal"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Note sur les données.</strong> Catalogue compilé à partir de spécifications publiques (fiches constructeurs, presse spécialisée), à jour début août 2026. Les prix sont des prix de lancement indicatifs en euros et peuvent varier selon le pays et la configuration ; les modèles marqués « import » ne sont pas officiellement commercialisés par la marque en Europe. Les 4 barres « ÉCR / PERF / PHOTO / AUTO » sont un indice indicatif calculé automatiquement à partir des specs affichées — ce n'est pas un benchmark officiel. Vérifie toujours les infos avant un achat.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+{id:'sam-s9',marque:'Samsung',modele:'Galaxy S9',annee:2018,date:'2018-03',categorie:'Flagship',ecran:'5.8" Super AMOLED, 60Hz',puce:'Exynos 9810 / Snapdragon 845',ram:'4 Go',stockage:'64 / 256 Go',camera:'12 MP simple, ouverture variable',batterie:'3000 mAh, 15W',os:'Android 8 (Oreo) à la sortie',prix:719,statut:'Discontinué',note:''},
+{id:'sam-note10',marque:'Samsung',modele:'Galaxy Note10',annee:2019,date:'2019-08',categorie:'Flagship',ecran:'6.3" Dynamic AMOLED, 60Hz',puce:'Exynos 9825',ram:'8 Go',stockage:'256 Go',camera:'12+12+16 MP + S Pen',batterie:'3500 mAh, 25W',os:'Android 9 (Pie)',prix:959,statut:'Discontinué',note:''},
+{id:'sam-s10',marque:'Samsung',modele:'Galaxy S10',annee:2019,date:'2019-03',categorie:'Flagship',ecran:'6.1" Dynamic AMOLED, 60Hz',puce:'Exynos 9820',ram:'8 Go',stockage:'128 / 512 Go',camera:'12+16+12 MP',batterie:'3400 mAh, 15W',os:'Android 9 (Pie)',prix:909,statut:'Discontinué',note:''},
+{id:'sam-zfold1',marque:'Samsung',modele:'Galaxy Z Fold',annee:2019,date:'2019-09',categorie:'Pliable',ecran:'7.3" interne + 4.6" externe',puce:'Snapdragon 855',ram:'12 Go',stockage:'512 Go',camera:'16+12+12 MP',batterie:'4380 mAh, 15W',os:'Android 9 (Pie)',prix:2020,statut:'Discontinué',note:'1ère génération de pliable Samsung, lancement retardé pour révision du châssis.'},
+{id:'sam-s20',marque:'Samsung',modele:'Galaxy S20',annee:2020,date:'2020-03',categorie:'Flagship',ecran:'6.2" Dynamic AMOLED, 120Hz',puce:'Exynos 990',ram:'8 Go',stockage:'128 Go',camera:'12+64+12 MP',batterie:'4000 mAh, 25W',os:'Android 10',prix:909,statut:'Discontinué',note:''},
+{id:'sam-zflip',marque:'Samsung',modele:'Galaxy Z Flip',annee:2020,date:'2020-02',categorie:'Pliable',ecran:'6.7" Dynamic AMOLED pliant',puce:'Snapdragon 855+',ram:'8 Go',stockage:'256 Go',camera:'12+12 MP',batterie:'3300 mAh, 15W',os:'Android 10',prix:1449,statut:'Discontinué',note:''},
+{id:'sam-s21',marque:'Samsung',modele:'Galaxy S21',annee:2021,date:'2021-01',categorie:'Flagship',ecran:'6.2" Dynamic AMOLED, 120Hz',puce:'Exynos 2100',ram:'8 Go',stockage:'128 / 256 Go',camera:'12+64+12 MP',batterie:'4000 mAh, 25W',os:'Android 11',prix:849,statut:'Discontinué',note:''},
+{id:'sam-zfold3',marque:'Samsung',modele:'Galaxy Z Fold3',annee:2021,date:'2021-08',categorie:'Pliable',ecran:'7.6" interne 120Hz + 6.2" externe',puce:'Snapdragon 888',ram:'12 Go',stockage:'256 / 512 Go',camera:'12+12+12 MP, S Pen compatible',batterie:'4400 mAh, 25W',os:'Android 11',prix:1799,statut:'Discontinué',note:''},
+{id:'sam-s22',marque:'Samsung',modele:'Galaxy S22',annee:2022,date:'2022-02',categorie:'Flagship',ecran:'6.1" Dynamic AMOLED, 120Hz',puce:'Exynos 2200',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+12+10 MP',batterie:'3700 mAh, 25W',os:'Android 12',prix:849,statut:'Discontinué',note:''},
+{id:'sam-zfold4',marque:'Samsung',modele:'Galaxy Z Fold4',annee:2022,date:'2022-08',categorie:'Pliable',ecran:'7.6" interne 120Hz + 6.2" externe',puce:'Snapdragon 8+ Gen1',ram:'12 Go',stockage:'256 / 512 / 1024 Go',camera:'50+12+10 MP',batterie:'4400 mAh, 25W',os:'Android 12',prix:1899,statut:'Discontinué',note:''},
+{id:'sam-s23',marque:'Samsung',modele:'Galaxy S23',annee:2023,date:'2023-02',categorie:'Flagship',ecran:'6.1" Dynamic AMOLED, 120Hz',puce:'Snapdragon 8 Gen2 (mondial)',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+12+10 MP',batterie:'3900 mAh, 25W',os:'Android 13',prix:949,statut:'Discontinué',note:''},
+{id:'sam-zflip5',marque:'Samsung',modele:'Galaxy Z Flip5',annee:2023,date:'2023-08',categorie:'Pliable',ecran:'6.7" interne 120Hz + écran ext. élargi',puce:'Snapdragon 8 Gen2',ram:'8 Go',stockage:'256 / 512 Go',camera:'12+12 MP',batterie:'3700 mAh, 25W',os:'Android 13',prix:1179,statut:'Discontinué',note:''},
+{id:'sam-s24',marque:'Samsung',modele:'Galaxy S24',annee:2024,date:'2024-01',categorie:'Flagship',ecran:'6.2" Dynamic AMOLED 2X, 120Hz',puce:'Exynos 2400',ram:'8 Go',stockage:'128 / 256 / 512 Go',camera:'50+12+10 MP',batterie:'4000 mAh, 25W',os:'Android 14, Galaxy AI',prix:899,statut:'Disponible',note:''},
+{id:'sam-s25',marque:'Samsung',modele:'Galaxy S25',annee:2025,date:'2025-02',categorie:'Flagship',ecran:'6.2" Dynamic AMOLED 2X, 120Hz',puce:'Snapdragon 8 Elite (mondial)',ram:'12 Go',stockage:'128 / 256 / 512 Go',camera:'50+12+10 MP',batterie:'4000 mAh, 25W',os:'Android 15, One UI 7',prix:899,statut:'Disponible',note:''},
+{id:'sam-s26',marque:'Samsung',modele:'Galaxy S26',annee:2026,date:'2026-03',categorie:'Flagship',ecran:'6.2" Dynamic AMOLED 2X, 120Hz',puce:'Exynos 2600 (Europe) / Snapdragon 8 Elite Gen5 (US)',ram:'12 Go',stockage:'256 / 512 Go (128 Go abandonné)',camera:'50+12+10 MP',batterie:'~4000 mAh, 25W',os:'Android 16, One UI 8.5',prix:949,statut:'Disponible',note:'Annoncé le 25 février 2026, en vente depuis le 11 mars 2026. Prix approximatif (converti depuis la livre/dollar).'},
+{id:'goo-pixel3',marque:'Google',modele:'Pixel 3',annee:2018,date:'2018-11',categorie:'Flagship',ecran:'5.5" OLED, 60Hz',puce:'Snapdragon 845',ram:'4 Go',stockage:'64 / 128 Go',camera:'12.2 MP simple (référence logicielle)',batterie:'2915 mAh, 18W',os:'Android 9 (Pie)',prix:759,statut:'Discontinué',note:''},
+{id:'goo-pixel4',marque:'Google',modele:'Pixel 4',annee:2019,date:'2019-10',categorie:'Flagship',ecran:'5.7" OLED, 90Hz',puce:'Snapdragon 855',ram:'6 Go',stockage:'64 / 128 Go',camera:'12.2+16 MP',batterie:'2800 mAh, 18W',os:'Android 10',prix:749,statut:'Discontinué',note:'Radar Soli pour gestes sans contact (retiré ensuite en UE pour raisons réglementaires).'},
+{id:'goo-pixel5',marque:'Google',modele:'Pixel 5',annee:2020,date:'2020-10',categorie:'Milieu de gamme',ecran:'6.0" OLED, 90Hz',puce:'Snapdragon 765G',ram:'8 Go',stockage:'128 Go',camera:'12.2+16 MP',batterie:'4080 mAh, 18W',os:'Android 11',prix:629,statut:'Discontinué',note:''},
+{id:'goo-pixel6',marque:'Google',modele:'Pixel 6',annee:2021,date:'2021-10',categorie:'Flagship',ecran:'6.4" OLED, 90Hz',puce:'Google Tensor',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+12 MP',batterie:'4614 mAh, 30W',os:'Android 12',prix:649,statut:'Discontinué',note:'1er SoC maison Google (Tensor).'},
+{id:'goo-pixel7',marque:'Google',modele:'Pixel 7',annee:2022,date:'2022-10',categorie:'Flagship',ecran:'6.3" OLED, 90Hz',puce:'Google Tensor G2',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+12 MP',batterie:'4355 mAh, 20W',os:'Android 13',prix:649,statut:'Discontinué',note:''},
+{id:'goo-pixel7a',marque:'Google',modele:'Pixel 7a',annee:2023,date:'2023-05',categorie:'Milieu de gamme',ecran:'6.1" OLED, 90Hz',puce:'Google Tensor G2',ram:'8 Go',stockage:'128 Go',camera:'64+13 MP',batterie:'4385 mAh, 18W',os:'Android 13',prix:509,statut:'Discontinué',note:''},
+{id:'goo-pixel8',marque:'Google',modele:'Pixel 8',annee:2023,date:'2023-10',categorie:'Flagship',ecran:'6.2" OLED, 120Hz',puce:'Google Tensor G3',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+12 MP',batterie:'4575 mAh, 27W',os:'Android 14, 7 ans de mises à jour',prix:799,statut:'Disponible',note:''},
+{id:'goo-pixel9',marque:'Google',modele:'Pixel 9',annee:2024,date:'2024-08',categorie:'Flagship',ecran:'6.3" OLED, 120Hz',puce:'Google Tensor G4',ram:'12 Go',stockage:'128 / 256 Go',camera:'50+48 MP',batterie:'4700 mAh, 45W',os:'Android 14',prix:899,statut:'Disponible',note:''},
+{id:'goo-pixel9fold',marque:'Google',modele:'Pixel 9 Pro Fold',annee:2024,date:'2024-09',categorie:'Pliable',ecran:'8.0" interne + 6.3" externe',puce:'Google Tensor G4',ram:'16 Go',stockage:'256 / 512 Go',camera:'48+10.5+10.8 MP',batterie:'4650 mAh, 21W',os:'Android 14',prix:1899,statut:'Disponible',note:''},
+{id:'goo-pixel10',marque:'Google',modele:'Pixel 10',annee:2025,date:'2025-08',categorie:'Flagship',ecran:'6.3" OLED, 120Hz',puce:'Google Tensor G5',ram:'12 Go',stockage:'128 / 256 Go',camera:'48+13+10.8 MP',batterie:'4970 mAh, 30W',os:'Android 16',prix:799,statut:'Disponible',note:'Présenté le 20 août 2025, disponible dès le 28 août 2025.'},
+{id:'goo-pixel10a',marque:'Google',modele:'Pixel 10a',annee:2026,date:'2026-03',categorie:'Milieu de gamme',ecran:'6.1" OLED, 90Hz',puce:'Google Tensor G4',ram:'8 Go',stockage:'128 / 256 Go',camera:'64+13 MP',batterie:'~5100 mAh, 45W',os:'Android 16, 7 ans de mises à jour',prix:549,statut:'Disponible',note:'Annoncé le 18 février 2026, disponible début mars 2026.'},
+{id:'one-6',marque:'OnePlus',modele:'OnePlus 6',annee:2018,date:'2018-05',categorie:'Flagship',ecran:'6.28" AMOLED, 60Hz',puce:'Snapdragon 845',ram:'6 / 8 Go',stockage:'64 / 128 / 256 Go',camera:'16+20 MP',batterie:'3300 mAh, 20W (Dash Charge)',os:'Android 8 (Oreo), OxygenOS',prix:519,statut:'Discontinué',note:''},
+{id:'one-7pro',marque:'OnePlus',modele:'OnePlus 7 Pro',annee:2019,date:'2019-05',categorie:'Flagship',ecran:'6.67" AMOLED, 90Hz',puce:'Snapdragon 855',ram:'6 / 8 / 12 Go',stockage:'128 / 256 Go',camera:'48+8+16 MP, périscope',batterie:'4000 mAh, 30W',os:'Android 9 (Pie)',prix:709,statut:'Discontinué',note:'Écran pop-up sans encoche, 90Hz avant que ce soit la norme.'},
+{id:'one-8pro',marque:'OnePlus',modele:'OnePlus 8 Pro',annee:2020,date:'2020-04',categorie:'Flagship',ecran:'6.78" AMOLED, 120Hz',puce:'Snapdragon 865',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'48+48+8+5 MP',batterie:'4510 mAh, 30W + charge sans fil',os:'Android 10',prix:899,statut:'Discontinué',note:''},
+{id:'one-9pro',marque:'OnePlus',modele:'OnePlus 9 Pro',annee:2021,date:'2021-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 888',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'48+50+8+2 MP, optique Hasselblad',batterie:'4500 mAh, 65W',os:'Android 11',prix:899,statut:'Discontinué',note:''},
+{id:'one-10pro',marque:'OnePlus',modele:'OnePlus 10 Pro',annee:2022,date:'2022-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 8 Gen1',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'48+50+8 MP',batterie:'5000 mAh, 80W',os:'Android 12',prix:899,statut:'Discontinué',note:''},
+{id:'one-11',marque:'OnePlus',modele:'OnePlus 11',annee:2023,date:'2023-02',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 8 Gen2',ram:'8 / 16 Go',stockage:'128 / 256 Go',camera:'50+48+32 MP, optique Hasselblad',batterie:'5000 mAh, 100W',os:'Android 13',prix:849,statut:'Discontinué',note:''},
+{id:'one-open',marque:'OnePlus',modele:'OnePlus Open',annee:2023,date:'2023-10',categorie:'Pliable',ecran:'7.82" interne + 6.31" externe',puce:'Snapdragon 8 Gen2',ram:'16 Go',stockage:'512 Go',camera:'48+64+48 MP',batterie:'4805 mAh, 67W',os:'Android 13',prix:1849,statut:'Discontinué',note:'Premier pliable de la marque.'},
+{id:'one-12',marque:'OnePlus',modele:'OnePlus 12',annee:2024,date:'2024-01',categorie:'Flagship',ecran:'6.82" AMOLED, 120Hz',puce:'Snapdragon 8 Gen3',ram:'12 / 16 Go',stockage:'256 / 512 Go',camera:'50+64+48 MP',batterie:'5400 mAh, 100W',os:'Android 14',prix:969,statut:'Disponible',note:''},
+{id:'one-13',marque:'OnePlus',modele:'OnePlus 13',annee:2025,date:'2025-01',categorie:'Flagship',ecran:'6.82" AMOLED, 120Hz',puce:'Snapdragon 8 Elite',ram:'12 / 16 / 24 Go',stockage:'256 / 512 / 1024 Go',camera:'50+50+50 MP, optique Hasselblad',batterie:'6000 mAh, 80W',os:'Android 15',prix:999,statut:'Disponible',note:'Lancement mondial le 7 janvier 2025.'},
+{id:'xia-mi9',marque:'Xiaomi',modele:'Mi 9',annee:2019,date:'2019-02',categorie:'Flagship',ecran:'6.39" AMOLED, 60Hz',puce:'Snapdragon 855',ram:'6 / 8 Go',stockage:'64 / 128 Go',camera:'48+16+12 MP',batterie:'3300 mAh, 27W',os:'Android 9 (Pie), MIUI',prix:449,statut:'Discontinué',note:''},
+{id:'xia-mi10',marque:'Xiaomi',modele:'Mi 10',annee:2020,date:'2020-02',categorie:'Flagship',ecran:'6.67" AMOLED, 90Hz',puce:'Snapdragon 865',ram:'8 Go',stockage:'128 / 256 Go',camera:'108+13+2+2 MP',batterie:'4780 mAh, 30W',os:'Android 10',prix:799,statut:'Discontinué',note:''},
+{id:'xia-mi11',marque:'Xiaomi',modele:'Mi 11',annee:2021,date:'2021-02',categorie:'Flagship',ecran:'6.81" AMOLED, 120Hz',puce:'Snapdragon 888',ram:'8 Go',stockage:'128 / 256 Go',camera:'108+13+5 MP',batterie:'4600 mAh, 55W',os:'Android 11',prix:749,statut:'Discontinué',note:''},
+{id:'xia-12',marque:'Xiaomi',modele:'Xiaomi 12',annee:2022,date:'2022-03',categorie:'Flagship',ecran:'6.28" AMOLED, 120Hz',puce:'Snapdragon 8 Gen1',ram:'8 Go',stockage:'128 / 256 Go',camera:'50+13+5 MP',batterie:'4500 mAh, 67W',os:'Android 12',prix:799,statut:'Discontinué',note:''},
+{id:'xia-13pro',marque:'Xiaomi',modele:'Xiaomi 13 Pro',annee:2023,date:'2023-03',categorie:'Flagship',ecran:'6.73" AMOLED, 120Hz',puce:'Snapdragon 8 Gen2',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+50+50 MP, optique Leica',batterie:'4820 mAh, 120W',os:'Android 13',prix:1299,statut:'Discontinué',note:''},
+{id:'xia-14ultra',marque:'Xiaomi',modele:'Xiaomi 14 Ultra',annee:2024,date:'2024-03',categorie:'Flagship',ecran:'6.73" AMOLED, 120Hz',puce:'Snapdragon 8 Gen3',ram:'16 Go',stockage:'512 / 1024 Go',camera:'50+50+50+50 MP, optique Leica variable',batterie:'5300 mAh, 90W',os:'Android 14',prix:1499,statut:'Disponible',note:''},
+{id:'xia-15ultra',marque:'Xiaomi',modele:'Xiaomi 15 Ultra',annee:2025,date:'2025-03',categorie:'Flagship',ecran:'6.73" AMOLED, 120Hz',puce:'Snapdragon 8 Elite',ram:'16 Go',stockage:'512 Go',camera:'50+50+200+50 MP, optique Leica',batterie:'5410 mAh (version internationale), 90W',os:'Android 15',prix:1499,statut:'Disponible',note:'Arrivé en Europe en même temps que le Xiaomi 15, en marge du MWC 2025.'},
+{id:'xia-redminote12',marque:'Xiaomi',modele:'Redmi Note 12',annee:2023,date:'2023-01',categorie:'Entrée de gamme',ecran:'6.67" AMOLED, 120Hz',puce:'Snapdragon 4 Gen1 / 685',ram:'4 / 6 / 8 Go',stockage:'128 / 256 Go',camera:'48+8+2 MP',batterie:'5000 mAh, 33W',os:'Android 12',prix:229,statut:'Disponible',note:''},
+{id:'xia-pocof5',marque:'Xiaomi',modele:'POCO F5',annee:2023,date:'2023-04',categorie:'Milieu de gamme',ecran:'6.67" AMOLED, 120Hz',puce:'Snapdragon 7+ Gen2',ram:'8 / 12 Go',stockage:'256 Go',camera:'64+8+2 MP',batterie:'5000 mAh, 67W',os:'Android 13',prix:379,statut:'Discontinué',note:''},
+{id:'xia-pocox6pro',marque:'Xiaomi',modele:'POCO X6 Pro',annee:2024,date:'2024-01',categorie:'Milieu de gamme',ecran:'6.67" AMOLED, 120Hz',puce:'Dimensity 8300-Ultra',ram:'8 / 12 Go',stockage:'256 / 512 Go',camera:'64+8+2 MP',batterie:'5000 mAh, 67W',os:'Android 14',prix:329,statut:'Disponible',note:''},
+{id:'opp-findx',marque:'Oppo',modele:'Find X',annee:2018,date:'2018-07',categorie:'Flagship',ecran:'6.42" AMOLED, module coulissant motorisé, 60Hz',puce:'Snapdragon 845',ram:'8 Go',stockage:'128 / 256 Go',camera:'16+20 MP',batterie:'3730 mAh, 20W',os:'Android 8 (Oreo), ColorOS',prix:999,statut:'Discontinué',note:''},
+{id:'opp-findx2pro',marque:'Oppo',modele:'Find X2 Pro',annee:2020,date:'2020-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 865',ram:'12 Go',stockage:'512 Go',camera:'48+48+13 MP',batterie:'4260 mAh, 65W',os:'Android 10',prix:1199,statut:'Discontinué',note:''},
+{id:'opp-findx3pro',marque:'Oppo',modele:'Find X3 Pro',annee:2021,date:'2021-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 888',ram:'12 Go',stockage:'256 Go',camera:'50+50+13+3 MP',batterie:'4500 mAh, 65W',os:'Android 11',prix:1149,statut:'Discontinué',note:''},
+{id:'opp-findx5pro',marque:'Oppo',modele:'Find X5 Pro',annee:2022,date:'2022-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 8 Gen1',ram:'12 Go',stockage:'256 Go',camera:'50+50+13 MP',batterie:'5000 mAh, 80W',os:'Android 12',prix:1199,statut:'Discontinué',note:''},
+{id:'opp-findx6pro',marque:'Oppo',modele:'Find X6 Pro',annee:2023,date:'2023-04',categorie:'Flagship',ecran:'6.82" AMOLED, 120Hz',puce:'Snapdragon 8 Gen2',ram:'16 Go',stockage:'512 Go',camera:'50+50+50 MP, optique Hasselblad',batterie:'5000 mAh, 100W',os:'Android 13',prix:1099,statut:'Import / marché gris',note:'Non commercialisé officiellement en Europe ; prix estimé.'},
+{id:'opp-findx7ultra',marque:'Oppo',modele:'Find X7 Ultra',annee:2024,date:'2024-03',categorie:'Flagship',ecran:'6.82" AMOLED, 120Hz',puce:'Snapdragon 8 Gen3',ram:'16 Go',stockage:'512 Go',camera:'50+50+50+50 MP, double téléobjectif',batterie:'5000 mAh, 100W',os:'Android 14',prix:1299,statut:'Disponible',note:''},
+{id:'opp-findx8pro',marque:'Oppo',modele:'Find X8 Pro',annee:2025,date:'2025-01',categorie:'Flagship',ecran:'6.78" AMOLED, 120Hz',puce:'Dimensity 9400',ram:'16 Go',stockage:'512 Go',camera:'50+50+50 MP',batterie:'5910 mAh, 80W',os:'Android 15',prix:1299,statut:'Disponible',note:''},
+{id:'rea-x',marque:'Realme',modele:'Realme X',annee:2019,date:'2019-05',categorie:'Milieu de gamme',ecran:'6.53" AMOLED, 60Hz',puce:'Snapdragon 710',ram:'4 / 6 / 8 Go',stockage:'64 / 128 Go',camera:'48+5 MP, appareil pop-up',batterie:'3765 mAh, 20W',os:'Android 9 (Pie)',prix:299,statut:'Discontinué',note:''},
+{id:'rea-gt',marque:'Realme',modele:'Realme GT',annee:2021,date:'2021-03',categorie:'Flagship',ecran:'6.43" AMOLED, 120Hz',puce:'Snapdragon 888',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'64+8+2 MP',batterie:'4500 mAh, 65W',os:'Android 11',prix:449,statut:'Discontinué',note:'Chipset flagship à prix serré, positionnement rupture pour la marque.'},
+{id:'rea-gt2pro',marque:'Realme',modele:'Realme GT2 Pro',annee:2022,date:'2022-03',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 8 Gen1',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'50+50+3 MP',batterie:'5000 mAh, 65W',os:'Android 12',prix:649,statut:'Discontinué',note:''},
+{id:'rea-gt5',marque:'Realme',modele:'Realme GT5',annee:2024,date:'2024-01',categorie:'Flagship',ecran:'6.74" AMOLED, 144Hz',puce:'Snapdragon 8 Gen2',ram:'12 / 16 Go',stockage:'256 / 512 Go',camera:'50+8 MP',batterie:'5240 mAh, 240W (charge la plus rapide du marché)',os:'Android 14',prix:799,statut:'Import / marché gris',note:'Diffusion officielle limitée en Europe ; prix estimé.'},
+{id:'rea-gt7',marque:'Realme',modele:'Realme GT7',annee:2025,date:'2025-01',categorie:'Flagship',ecran:'6.78" AMOLED, 144Hz',puce:'Dimensity 9400e',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+8 MP',batterie:'6500 mAh, 120W',os:'Android 15',prix:599,statut:'Disponible',note:''},
+{id:'hon-view20',marque:'Honor',modele:'View20',annee:2019,date:'2019-01',categorie:'Flagship',ecran:'6.4" LCD, 60Hz, capteur photo intégré à l\'écran',puce:'Kirin 980',ram:'6 / 8 Go',stockage:'128 / 256 Go',camera:'48 MP + capteur ToF',batterie:'4000 mAh, 22.5W',os:'Android 9 (Pie)',prix:569,statut:'Discontinué',note:''},
+{id:'hon-20',marque:'Honor',modele:'Honor 20',annee:2019,date:'2019-05',categorie:'Milieu de gamme',ecran:'6.26" LCD, 60Hz',puce:'Kirin 980',ram:'6 / 8 Go',stockage:'128 Go',camera:'48+16+8+2 MP',batterie:'3750 mAh, 22.5W',os:'Android 9 (Pie)',prix:499,statut:'Discontinué',note:''},
+{id:'hon-magic4pro',marque:'Honor',modele:'Magic4 Pro',annee:2022,date:'2022-05',categorie:'Flagship',ecran:'6.81" AMOLED, 120Hz',puce:'Snapdragon 8 Gen1',ram:'8 / 12 Go',stockage:'256 Go',camera:'50+64+8 MP',batterie:'4600 mAh, 100W',os:'Android 12',prix:1099,statut:'Discontinué',note:'1ère gamme Honor pleinement indépendante de Huawei, avec services Google.'},
+{id:'hon-magic5pro',marque:'Honor',modele:'Magic5 Pro',annee:2023,date:'2023-03',categorie:'Flagship',ecran:'6.81" AMOLED, 120Hz',puce:'Snapdragon 8 Gen2',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+50+50 MP',batterie:'5100 mAh, 66W',os:'Android 13',prix:1199,statut:'Discontinué',note:''},
+{id:'hon-magic6pro',marque:'Honor',modele:'Magic6 Pro',annee:2024,date:'2024-03',categorie:'Flagship',ecran:'6.8" AMOLED, 120Hz',puce:'Snapdragon 8 Gen3',ram:'12 / 16 Go',stockage:'256 / 512 Go',camera:'50+50+180 MP, périscope',batterie:'5600 mAh, 80W',os:'Android 14',prix:1199,statut:'Disponible',note:''},
+{id:'hon-magic7pro',marque:'Honor',modele:'Magic7 Pro',annee:2025,date:'2025-01',categorie:'Flagship',ecran:'6.8" AMOLED, 120Hz',puce:'Snapdragon 8 Elite',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+50+200 MP',batterie:'5850 mAh, 100W',os:'Android 15',prix:1199,statut:'Disponible',note:''},
+{id:'mot-g7',marque:'Motorola',modele:'Moto G7',annee:2019,date:'2019-02',categorie:'Entrée de gamme',ecran:'6.2" LCD, 60Hz',puce:'Snapdragon 632',ram:'4 Go',stockage:'64 Go',camera:'12+5 MP',batterie:'3000 mAh, 18W',os:'Android 9 (Pie)',prix:219,statut:'Discontinué',note:''},
+{id:'mot-razr2019',marque:'Motorola',modele:'Razr (2019)',annee:2019,date:'2019-11',categorie:'Pliable',ecran:'6.2" pOLED interne + écran externe',puce:'Snapdragon 710',ram:'6 Go',stockage:'128 Go',camera:'16 MP',batterie:'2510 mAh, 15W',os:'Android 9 (Pie)',prix:1599,statut:'Discontinué',note:'Résurrection du clapet Razr en version pliable.'},
+{id:'mot-edgeplus',marque:'Motorola',modele:'Edge+',annee:2020,date:'2020-05',categorie:'Flagship',ecran:'6.7" pOLED, écran incurvé "Endless Edge", 90Hz',puce:'Snapdragon 865',ram:'12 Go',stockage:'256 Go',camera:'108+16+8 MP',batterie:'5000 mAh, 18W',os:'Android 10',prix:1199,statut:'Discontinué',note:''},
+{id:'mot-edge40pro',marque:'Motorola',modele:'Edge 40 Pro',annee:2023,date:'2023-02',categorie:'Flagship',ecran:'6.67" pOLED, 165Hz',puce:'Snapdragon 8 Gen2',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+50+12 MP',batterie:'4600 mAh, 125W',os:'Android 13',prix:899,statut:'Discontinué',note:''},
+{id:'mot-razr40ultra',marque:'Motorola',modele:'Razr 40 Ultra',annee:2023,date:'2023-06',categorie:'Pliable',ecran:'6.9" pOLED interne + 3.6" externe',puce:'Snapdragon 8+ Gen1',ram:'8 / 12 Go',stockage:'256 / 512 Go',camera:'12+13 MP',batterie:'3800 mAh, 30W',os:'Android 13',prix:1199,statut:'Discontinué',note:''},
+{id:'mot-razr50ultra',marque:'Motorola',modele:'Razr 50 Ultra',annee:2024,date:'2024-06',categorie:'Pliable',ecran:'6.9" pOLED interne + 4" externe',puce:'Snapdragon 8s Gen3',ram:'12 Go',stockage:'256 / 512 Go',camera:'50+50 MP',batterie:'4000 mAh, 45W',os:'Android 14',prix:1199,statut:'Disponible',note:''},
+{id:'mot-razr70ultra',marque:'Motorola',modele:'Razr 70 Ultra',annee:2026,date:'2026',categorie:'Pliable',ecran:'6.9" pOLED interne + écran externe',puce:'Snapdragon 8 Gen4 (estimé)',ram:'16 Go',stockage:'512 Go',camera:'50+50 MP',batterie:'~4500 mAh, 68W',os:'Android 16',prix:1249,statut:'Disponible',note:'Gamme Razr 70 annoncée en 2026 (Razr 70 / 70 Plus / 70 Ultra) ; specs provisoires, à confirmer.'},
+{id:'son-xperia1',marque:'Sony',modele:'Xperia 1',annee:2019,date:'2019-05',categorie:'Flagship',ecran:'6.5" OLED 21:9 4K, 60Hz',puce:'Snapdragon 855',ram:'6 Go',stockage:'128 Go',camera:'12+12+12 MP, optique Zeiss',batterie:'3330 mAh, 18W',os:'Android 9 (Pie)',prix:949,statut:'Discontinué',note:''},
+{id:'son-xperia1ii',marque:'Sony',modele:'Xperia 1 II',annee:2020,date:'2020-06',categorie:'Flagship',ecran:'6.5" OLED 21:9 4K, 60Hz',puce:'Snapdragon 865',ram:'8 Go',stockage:'256 Go',camera:'12+12+12 MP',batterie:'4000 mAh, 21W',os:'Android 10',prix:1199,statut:'Discontinué',note:''},
+{id:'son-xperia1iii',marque:'Sony',modele:'Xperia 1 III',annee:2021,date:'2021-07',categorie:'Flagship',ecran:'6.5" OLED 21:9 4K, 120Hz',puce:'Snapdragon 888',ram:'12 Go',stockage:'256 Go',camera:'12+12+12 MP, téléobjectif variable',batterie:'4500 mAh, 30W',os:'Android 11',prix:1299,statut:'Discontinué',note:''},
+{id:'son-xperia1iv',marque:'Sony',modele:'Xperia 1 IV',annee:2022,date:'2022-07',categorie:'Flagship',ecran:'6.5" OLED 21:9 4K, 120Hz',puce:'Snapdragon 8 Gen1',ram:'12 Go',stockage:'256 / 512 Go',camera:'12+12+12 MP',batterie:'5000 mAh, 30W',os:'Android 12',prix:1299,statut:'Discontinué',note:''},
+{id:'son-xperia1v',marque:'Sony',modele:'Xperia 1 V',annee:2023,date:'2023-07',categorie:'Flagship',ecran:'6.5" OLED 21:9, 120Hz',puce:'Snapdragon 8 Gen2',ram:'12 Go',stockage:'256 / 512 Go',camera:'48+12+12 MP',batterie:'5000 mAh, 30W',os:'Android 13',prix:1399,statut:'Discontinué',note:''},
+{id:'son-xperia1vi',marque:'Sony',modele:'Xperia 1 VI',annee:2024,date:'2024-06',categorie:'Flagship',ecran:'6.5" OLED, format 19.5:9 revu, 120Hz',puce:'Snapdragon 8 Gen3',ram:'12 Go',stockage:'256 / 512 Go',camera:'48+48+12 MP',batterie:'5000 mAh, 30W',os:'Android 14',prix:1399,statut:'Disponible',note:'Diffusion européenne devenue plus restreinte (moins de canaux de vente qu\'auparavant).'},
+{id:'nok-9pureview',marque:'Nokia',modele:'9 PureView',annee:2019,date:'2019-03',categorie:'Flagship',ecran:'5.99" OLED, 60Hz',puce:'Snapdragon 845',ram:'6 Go',stockage:'128 Go',camera:'Penta-caméra, 5x 12 MP',batterie:'3320 mAh, 18W',os:'Android 9 (Pie), Android One',prix:599,statut:'Discontinué',note:''},
+{id:'nok-8.3',marque:'Nokia',modele:'8.3 5G',annee:2020,date:'2020-10',categorie:'Milieu de gamme',ecran:'6.81" LCD, 60Hz',puce:'Snapdragon 765G',ram:'6 / 8 Go',stockage:'64 / 128 Go',camera:'64+12+2+2 MP',batterie:'4500 mAh, 18W',os:'Android 10, Android One',prix:499,statut:'Discontinué',note:''},
+{id:'nok-xr21',marque:'Nokia',modele:'XR21',annee:2023,date:'2023-09',categorie:'Milieu de gamme',ecran:'6.49" LCD, 60Hz, châssis durci MIL-STD-810H',puce:'Snapdragon 695',ram:'6 Go',stockage:'128 Go',camera:'64+13 MP',batterie:'4800 mAh, 33W',os:'Android 13, 4 ans de mises à jour',prix:599,statut:'Disponible',note:''},
+{id:'hmd-pulse',marque:'HMD',modele:'Pulse',annee:2024,date:'2024-04',categorie:'Entrée de gamme',ecran:'6.56" LCD, 90Hz',puce:'Unisoc T606',ram:'4 Go',stockage:'128 Go',camera:'13+2 MP',batterie:'5000 mAh, 10W',os:'Android 14',prix:149,statut:'Disponible',note:'HMD abandonne progressivement la marque Nokia sur certains modèles depuis 2024.'},
+{id:'hmd-skyline',marque:'HMD',modele:'Skyline',annee:2024,date:'2024-09',categorie:'Milieu de gamme',ecran:'6.5" pOLED, 120Hz',puce:'Snapdragon 7s Gen2',ram:'8 Go',stockage:'256 Go',camera:'108+50 MP',batterie:'4600 mAh, 33W',os:'Android 14',prix:499,statut:'Disponible',note:'Clin d\'œil au design du Nokia Lumia 900.'},
+{id:'asu-rog2',marque:'Asus',modele:'ROG Phone II',annee:2019,date:'2019-09',categorie:'Gaming',ecran:'6.59" AMOLED, 120Hz',puce:'Snapdragon 855+',ram:'8 / 12 Go',stockage:'128 / 512 Go',camera:'48+13 MP',batterie:'6000 mAh, 30W',os:'Android 9 (Pie)',prix:799,statut:'Discontinué',note:''},
+{id:'asu-rog5',marque:'Asus',modele:'ROG Phone 5',annee:2021,date:'2021-03',categorie:'Gaming',ecran:'6.78" AMOLED, 144Hz',puce:'Snapdragon 888',ram:'8 / 12 / 16 Go',stockage:'128 / 256 Go',camera:'64+13+5 MP',batterie:'6000 mAh, 65W',os:'Android 11',prix:799,statut:'Discontinué',note:''},
+{id:'asu-zenfone10',marque:'Asus',modele:'Zenfone 10',annee:2023,date:'2023-06',categorie:'Flagship',ecran:'5.9" AMOLED, 144Hz',puce:'Snapdragon 8 Gen2',ram:'8 / 16 Go',stockage:'128 / 256 / 512 Go',camera:'50+13 MP',batterie:'4300 mAh, 30W',os:'Android 13',prix:799,statut:'Disponible',note:'Un des derniers vrais flagships compacts du marché.'},
+{id:'asu-rog7',marque:'Asus',modele:'ROG Phone 7',annee:2023,date:'2023-04',categorie:'Gaming',ecran:'6.78" AMOLED, 165Hz',puce:'Snapdragon 8 Gen2',ram:'12 / 16 Go',stockage:'256 / 512 Go',camera:'50+13+5 MP',batterie:'6000 mAh, 65W',os:'Android 13',prix:999,statut:'Discontinué',note:''},
+{id:'asu-rog9',marque:'Asus',modele:'ROG Phone 9',annee:2024,date:'2024-11',categorie:'Gaming',ecran:'6.78" AMOLED, 185Hz',puce:'Snapdragon 8 Elite',ram:'16 / 24 Go',stockage:'256 / 512 / 1024 Go',camera:'50+13+32 MP',batterie:'5800 mAh, 65W',os:'Android 15',prix:1099,statut:'Disponible',note:''},
+{id:'not-phone1',marque:'Nothing',modele:'Phone (1)',annee:2022,date:'2022-07',categorie:'Milieu de gamme',ecran:'6.55" OLED, 120Hz',puce:'Snapdragon 778G+',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'50+50 MP',batterie:'4500 mAh, 33W',os:'Android 12, Nothing OS',prix:469,statut:'Discontinué',note:'Dos transparent avec Glyph Interface (LED). Premier téléphone de la marque de Carl Pei.'},
+{id:'not-phone2',marque:'Nothing',modele:'Phone (2)',annee:2023,date:'2023-07',categorie:'Milieu de gamme',ecran:'6.7" OLED, 120Hz',puce:'Snapdragon 8+ Gen1',ram:'8 / 12 Go',stockage:'128 / 256 / 512 Go',camera:'50+50 MP',batterie:'4700 mAh, 45W',os:'Android 13',prix:729,statut:'Discontinué',note:''},
+{id:'not-phone2a',marque:'Nothing',modele:'Phone (2a)',annee:2024,date:'2024-03',categorie:'Milieu de gamme',ecran:'6.7" OLED, 120Hz',puce:'Dimensity 7200 Pro',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'50+50 MP',batterie:'5000 mAh, 45W',os:'Android 14',prix:329,statut:'Disponible',note:''},
+{id:'not-phone3a',marque:'Nothing',modele:'Phone (3a)',annee:2025,date:'2025-03',categorie:'Milieu de gamme',ecran:'6.77" AMOLED, 120Hz',puce:'Snapdragon 7s Gen3',ram:'8 / 12 Go',stockage:'128 / 256 Go',camera:'50+50+8 MP',batterie:'5000 mAh, 50W',os:'Android 15',prix:329,statut:'Disponible',note:''},
+{id:'not-phone3',marque:'Nothing',modele:'Phone (3)',annee:2025,date:'2025-07',categorie:'Flagship',ecran:'6.7" AMOLED, 120Hz',puce:'Snapdragon 8s Gen4 (estimé)',ram:'12 / 16 Go',stockage:'256 / 512 Go',camera:'50+50+50 MP',batterie:'5150 mAh, 65W',os:'Android 15',prix:799,statut:'Disponible',note:'Premier vrai flagship numéroté de Nothing ; Carl Pei a confirmé qu\'il reste la référence de la marque pour 2026 (pas de Phone 4 prévu).'},
+{id:'fai-3',marque:'Fairphone',modele:'Fairphone 3',annee:2019,date:'2019-09',categorie:'Milieu de gamme',ecran:'5.65" LCD, 60Hz',puce:'Snapdragon 632',ram:'4 Go',stockage:'64 Go',camera:'12+8 MP',batterie:'3000 mAh, 18W',os:'Android 9 (Pie)',prix:439,statut:'Discontinué',note:'Fabricant néerlandais, conception modulaire et réparable (pièces détachées officielles).'},
+{id:'fai-4',marque:'Fairphone',modele:'Fairphone 4',annee:2021,date:'2021-09',categorie:'Milieu de gamme',ecran:'6.3" LCD, 60Hz',puce:'Snapdragon 750G',ram:'6 / 8 Go',stockage:'128 / 256 Go',camera:'48+48 MP',batterie:'3905 mAh, 20W',os:'Android 11',prix:579,statut:'Discontinué',note:'5 à 6 ans de mises à jour promis, batterie remplaçable par l\'utilisateur.'},
+{id:'fai-5',marque:'Fairphone',modele:'Fairphone 5',annee:2023,date:'2023-08',categorie:'Milieu de gamme',ecran:'6.46" OLED, 90Hz',puce:'Qualcomm QCM6490',ram:'8 Go',stockage:'256 Go',camera:'50+50 MP',batterie:'4200 mAh, 30W',os:'Android 13, jusqu\'à 8-10 ans de support visé',prix:699,statut:'Disponible',note:'Conception réparable/modulaire, matériaux recyclés et équitables.'},
+{id:'hua-p30pro',marque:'Huawei',modele:'P30 Pro',annee:2019,date:'2019-03',categorie:'Flagship',ecran:'6.47" OLED, 60Hz',puce:'Kirin 980',ram:'8 Go',stockage:'128 / 256 / 512 Go',camera:'40+20+8 MP + capteur ToF',batterie:'4200 mAh, 40W',os:'Android 9 (Pie) avec services Google',prix:999,statut:'Discontinué',note:'Dernier flagship Huawei avec Google Mobile Services complets en Europe.'},
+{id:'hua-p40pro',marque:'Huawei',modele:'P40 Pro',annee:2020,date:'2020-04',categorie:'Flagship',ecran:'6.58" OLED, 90Hz',puce:'Kirin 990 5G',ram:'8 Go',stockage:'256 Go',camera:'50+40+12 MP + capteur ToF',batterie:'4200 mAh, 40W',os:'Android 10 sans services Google (AppGallery)',prix:999,statut:'Discontinué',note:'Suite aux sanctions américaines, plus de Google Play Store ni Gmail préinstallés.'},
+{id:'hua-mate50pro',marque:'Huawei',modele:'Mate 50 Pro',annee:2023,date:'2023',categorie:'Flagship',ecran:'6.74" OLED, 120Hz',puce:'Snapdragon 8+ Gen1 (limité à la 4G)',ram:'8 Go',stockage:'256 / 512 Go',camera:'50+13+64 MP, ouverture variable',batterie:'4700 mAh, 66W',os:'HarmonyOS / Android sans services Google',prix:1199,statut:'Import / marché gris',note:'Pas de vente officielle en Europe occidentale ; sans Google Play.'},
+{id:'hua-p60pro',marque:'Huawei',modele:'P60 Pro',annee:2023,date:'2023-04',categorie:'Flagship',ecran:'6.67" OLED, 120Hz',puce:'Snapdragon 8+ Gen1 (4G)',ram:'8 Go',stockage:'256 / 512 Go',camera:'48+13+48 MP',batterie:'4815 mAh, 88W',os:'Android (EMUI) sans services Google',prix:1199,statut:'Disponible',note:'Vendu officiellement dans certains pays européens, mais sans Google Play.'},
+{id:'hua-pura70ultra',marque:'Huawei',modele:'Pura 70 Ultra',annee:2024,date:'2024',categorie:'Flagship',ecran:'6.8" OLED, 120Hz',puce:'Kirin 9010',ram:'16 Go',stockage:'512 / 1024 Go',camera:'50+40+50 MP, objectif rétractable',batterie:'5200 mAh, 100W',os:'HarmonyOS sans services Google',prix:1399,statut:'Import / marché gris',note:'Diffusion officielle très limitée en Europe ; prix estimé.'},
+{id:'viv-x100pro',marque:'Vivo',modele:'X100 Pro',annee:2023,date:'2023-11',categorie:'Flagship',ecran:'6.78" AMOLED, 120Hz',puce:'Dimensity 9300',ram:'16 Go',stockage:'512 Go',camera:'50+50+50 MP, optique Zeiss',batterie:'5400 mAh, 100W',os:'Android 14',prix:1199,statut:'Disponible',note:'Arrivée officielle en Europe début 2024, aux côtés du renouveau de Vivo sur le marché européen.'},
+{id:'viv-x200pro',marque:'Vivo',modele:'X200 Pro',annee:2024,date:'2024-12',categorie:'Flagship',ecran:'6.78" AMOLED, 120Hz',puce:'Dimensity 9400',ram:'16 Go',stockage:'512 Go',camera:'50+50+200 MP, optique Zeiss',batterie:'6000 mAh, 90W',os:'Android 15',prix:1399,statut:'Disponible',note:''},
+];
+
+let extras = [];
+try{
+  window.storage && window.storage.get('android-archive-ajouts').then(r=>{
+    if(r && r.value){ extras = JSON.parse(r.value); refresh(); if(typeof renderAgentStatus==='function') renderAgentStatus(); }
+  }).catch(()=>{});
+}catch(e){}
+
+function allPhones(){ return DATA.concat(extras); }
+
+function scoreEcran(ecran){
+  if(!ecran) return 3;
+  if(/1[4-9]\dHz/.test(ecran)) return 5;
+  if(/120Hz/.test(ecran)) return 4;
+  if(/90Hz/.test(ecran)) return 3;
+  return 2;
+}
+function scoreBatterie(bat){
+  const m = (bat||'').match(/(\d{3,5})\s*mAh/);
+  const v = m ? parseInt(m[1]) : 3500;
+  if(v>=5500) return 5;
+  if(v>=4500) return 4;
+  if(v>=3800) return 3;
+  if(v>=3000) return 2;
+  return 1;
+}
+function scoreCamera(cam){
+  const mps = ((cam||'').match(/\d+(?=\s*MP)/g)||[]).map(Number);
+  const maxMp = mps.length ? Math.max(...mps) : 12;
+  let base = maxMp>=80?5:maxMp>=48?4:maxMp>=20?3:2;
+  if(mps.length>=3 && base<5) base++;
+  return Math.min(5,base);
+}
+function scorePerf(puce){
+  const p=(puce||'').toLowerCase();
+  if(/elite|gen ?4|9400|9010|tensor g5|dimensity 9400/.test(p)) return 5;
+  if(/gen ?3|gen ?2|888|8\+ gen1|9300|tensor g4|tensor g3|kirin 990/.test(p)) return 4;
+  if(/765|750|7\+|7s|695|dimensity 8|tensor g2|tensor g1|tensor(?! g)|8 gen1|kirin 980/.test(p)) return 3;
+  if(/632|685|610|4 gen1|unisoc|t606/.test(p)) return 1;
+  return 2;
+}
+function barsHtml(score){
+  let h='';
+  for(let i=1;i<=5;i++) h += '<span class="bar'+(i<=score?' filled':'')+'"></span>';
+  return h;
+}
+
+const grid = document.getElementById('grid');
+const backdrop = document.getElementById('backdrop');
+const modal = document.getElementById('modal');
+
+function catClass(cat){
+  if(cat==='Pliable') return 'pliable';
+  if(cat==='Gaming') return 'gaming';
+  return '';
+}
+
+function renderGrid(list){
+  if(!list.length){ grid.innerHTML = '<div class="empty">Aucun modèle ne correspond à ces filtres. Essaie d\'en retirer un.</div>'; return; }
+  grid.innerHTML = list.map((p,i)=>`
+    <div class="card" tabindex="0" data-id="${p.id}" style="animation-delay:${Math.min(i*18,300)}ms">
+      <div class="card-top"><span class="eyebrow">${p.marque}</span><span class="year">${p.date||p.annee}</span></div>
+      <h3>${p.modele}</h3>
+      <span class="tag ${catClass(p.categorie)}">${p.categorie}</span>${p.origin==='agent'?'<span class="tag agent">🆕 Agent</span>':''}
+      <div class="signal" title="Indice indicatif, non officiel">
+        <div class="signal-metric"><div class="signal-bars">${barsHtml(scoreEcran(p.ecran))}</div><span class="signal-label">ÉCR</span></div>
+        <div class="signal-metric"><div class="signal-bars">${barsHtml(scorePerf(p.puce))}</div><span class="signal-label">PERF</span></div>
+        <div class="signal-metric"><div class="signal-bars">${barsHtml(scoreCamera(p.camera))}</div><span class="signal-label">PHOTO</span></div>
+        <div class="signal-metric"><div class="signal-bars">${barsHtml(scoreBatterie(p.batterie))}</div><span class="signal-label">AUTO</span></div>
+      </div>
+      <div class="card-foot">
+        <span class="price">${p.prix ? p.prix+' €' : '—'}</span>
+        <span class="status ${p.statut==='Disponible'?'disp':''}">${p.statut}</span>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click', ()=>openDetail(c.dataset.id));
+    c.addEventListener('keypress', e=>{ if(e.key==='Enter') openDetail(c.dataset.id); });
+  });
+}
+
+function openDetail(id){
+  const p = allPhones().find(x=>x.id===id);
+  if(!p) return;
+  modal.innerHTML = `
+    <div class="modal-head">
+      <div><span class="eyebrow">${p.marque} · ${p.date||p.annee}</span><h2>${p.modele}</h2><span class="tag ${catClass(p.categorie)}">${p.categorie}</span></div>
+      <button class="modal-close" id="closeBtn" aria-label="Fermer">✕</button>
+    </div>
+    <dl class="spec">
+      <dt>Écran</dt><dd>${p.ecran}</dd>
+      <dt>Puce</dt><dd>${p.puce}</dd>
+      <dt>Mémoire</dt><dd>${p.ram} RAM · ${p.stockage} stockage</dd>
+      <dt>Photo</dt><dd>${p.camera}</dd>
+      <dt>Batterie</dt><dd>${p.batterie}</dd>
+      <dt>OS au lancement</dt><dd>${p.os}</dd>
+      <dt>Prix Europe</dt><dd>${p.prix ? '~'+p.prix+' € au lancement' : 'Non communiqué'}</dd>
+      <dt>Statut</dt><dd>${p.statut}</dd>
+    </dl>
+    ${p.note ? `<div class="modal-note">${p.note}</div>` : ''}
+    ${p.origin==='agent' ? `<div class="modal-note">Ajouté automatiquement par l'agent local le ${p.foundAt||''}${p.source?' · source : '+p.source:''}. À vérifier avant de t'y fier pleinement.</div>` : ''}
+  `;
+  document.getElementById('closeBtn').addEventListener('click', closeDetail);
+  backdrop.classList.add('open');
+}
+function closeDetail(){ backdrop.classList.remove('open'); }
+backdrop.addEventListener('click', e=>{ if(e.target===backdrop) closeDetail(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDetail(); });
+
+const ALL_BRANDS = [...new Set(DATA.map(p=>p.marque))].sort();
+const brandChipsEl = document.getElementById('brandChips');
+const catChipsEl = document.getElementById('catChips');
+const searchInput = document.getElementById('searchInput');
+const yearMinSel = document.getElementById('yearMin');
+const yearMaxSel = document.getElementById('yearMax');
+const sortSel = document.getElementById('sortSel');
+const brandTarget = document.getElementById('brandTarget');
+
+function setup(){
+  const brands = ALL_BRANDS;
+  const cats = [...new Set(DATA.map(p=>p.categorie))];
+  const catOrder = ['Flagship','Pliable','Gaming','Milieu de gamme','Entrée de gamme'];
+  cats.sort((a,b)=>catOrder.indexOf(a)-catOrder.indexOf(b));
+
+  brandChipsEl.innerHTML = brands.map(b=>`<button class="chip" data-value="${b}">${b}</button>`).join('');
+  catChipsEl.innerHTML = cats.map(c=>`<button class="chip" data-value="${c}">${c}</button>`).join('');
+  brandChipsEl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('active'); refresh();}));
+  catChipsEl.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('active'); refresh();}));
+
+  const years = [...new Set(DATA.map(p=>p.annee))].sort();
+  yearMinSel.innerHTML = years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  yearMaxSel.innerHTML = years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  yearMinSel.value = years[0]; yearMaxSel.value = years[years.length-1];
+  yearMinSel.addEventListener('change', refresh);
+  yearMaxSel.addEventListener('change', refresh);
+  sortSel.addEventListener('change', refresh);
+  searchInput.addEventListener('input', refresh);
+
+  brandTarget.innerHTML += brands.map(b=>`<option value="${b}">${b}</option>`).join('');
+
+  document.getElementById('statbar').innerHTML =
+    `<div><strong>${DATA.length}</strong>modèles indexés</div>
+     <div><strong>${brands.length}</strong>marques</div>
+     <div><strong>${years[0]}–${years[years.length-1]}</strong>période couverte</div>`;
+}
+
+function refresh(){
+  const activeBrands = [...brandChipsEl.querySelectorAll('.chip.active')].map(c=>c.dataset.value);
+  const activeCats = [...catChipsEl.querySelectorAll('.chip.active')].map(c=>c.dataset.value);
+  const q = searchInput.value.trim().toLowerCase();
+  const yMin = parseInt(yearMinSel.value), yMax = parseInt(yearMaxSel.value);
+  let list = allPhones().filter(p=>{
+    if(activeBrands.length && !activeBrands.includes(p.marque)) return false;
+    if(activeCats.length && !activeCats.includes(p.categorie)) return false;
+    if(p.annee < yMin || p.annee > yMax) return false;
+    if(q && !(p.marque+' '+p.modele+' '+p.puce).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const sv = sortSel.value;
+  list.sort((a,b)=>{
+    if(sv==='date-desc') return (b.date||b.annee+'').localeCompare(a.date||a.annee+'');
+    if(sv==='date-asc') return (a.date||a.annee+'').localeCompare(b.date||b.annee+'');
+    if(sv==='prix-asc') return (a.prix||0)-(b.prix||0);
+    if(sv==='prix-desc') return (b.prix||0)-(a.prix||0);
+    return 0;
+  });
+  renderGrid(list);
+}
+
+setup();
+refresh();
+
+/* ---- Agent local : veille automatique + recherche web via Claude ---- */
+const agentToggle = document.getElementById('agentToggle');
+const agentIntervalSel = document.getElementById('agentInterval');
+const agentStatus = document.getElementById('agentStatus');
+const agentLogEl = document.getElementById('agentLog');
+const detectBtn = document.getElementById('detectBtn');
+const detectResults = document.getElementById('detectResults');
+
+let agentSettings = { enabled:true, intervalHours:12, lastRun:null, brandIndex:0 };
+let agentLog = [];
+let isScanning = false;
+
+function renderAgentStatus(){
+  const next = ALL_BRANDS[agentSettings.brandIndex % ALL_BRANDS.length];
+  const last = agentSettings.lastRun ? new Date(agentSettings.lastRun).toLocaleString('fr-FR') : 'jamais exécuté';
+  agentStatus.innerHTML = `<b>${agentSettings.enabled ? 'Actif' : 'En pause'}</b> · dernière vérification : ${last} · prochaine marque en rotation : <b>${next}</b> · ${extras.length} modèle(s) ajouté(s) au total par l'agent`;
+}
+function renderAgentLog(){
+  if(!agentLog.length){ agentLogEl.innerHTML=''; return; }
+  agentLogEl.innerHTML = agentLog.slice().reverse().map(l=>
+    `<div class="log-row"><span class="lt">${new Date(l.at).toLocaleString('fr-FR')}</span><span>${l.marque} — ${l.found} trouvé(s), ${l.added} ajouté(s)${l.error?' — '+l.error:''}</span></div>`
+  ).join('');
+}
+function saveAgentSettings(){ try{ window.storage && window.storage.set('agent-settings', JSON.stringify(agentSettings), false).catch(()=>{}); }catch(e){} }
+function saveAgentLog(){ agentLog = agentLog.slice(-20); try{ window.storage && window.storage.set('agent-log', JSON.stringify(agentLog), false).catch(()=>{}); }catch(e){} }
+
+function maybeAutoRun(){
+  if(!agentSettings.enabled || agentSettings.intervalHours===0) return;
+  const due = !agentSettings.lastRun || (Date.now() - new Date(agentSettings.lastRun).getTime()) >= agentSettings.intervalHours*3600*1000;
+  if(due) runAgentScan(false);
+}
+
+agentToggle.addEventListener('change', ()=>{ agentSettings.enabled = agentToggle.checked; saveAgentSettings(); renderAgentStatus(); });
+agentIntervalSel.addEventListener('change', ()=>{ agentSettings.intervalHours = parseInt(agentIntervalSel.value); saveAgentSettings(); });
+setInterval(()=>maybeAutoRun(), 5*60*1000); // revérifie toutes les 5 min si un cycle est dû (tant que l'onglet est ouvert)
+detectBtn.addEventListener('click', ()=>runAgentScan(true));
+
+async function runAgentScan(manual){
+  if(isScanning) return;
+  isScanning = true;
+  detectBtn.disabled = true;
+  const manualBrand = manual ? brandTarget.value : '';
+  const brand = manualBrand || ALL_BRANDS[agentSettings.brandIndex % ALL_BRANDS.length];
+  agentStatus.innerHTML = `<b>Analyse en cours</b> — marque : ${brand}…`;
+  detectResults.innerHTML = '';
+
+  const prompt = `Recherche sur le web les smartphones Android les plus récemment annoncés ou sortis officiellement sur le marché européen pour la marque ${brand}. Réponds UNIQUEMENT avec un tableau JSON valide (aucun texte avant/après, aucune balise markdown), limité aux 5 modèles les plus pertinents et les plus récents, où chaque objet a exactement ces clés : id (slug court unique), marque, modele, annee (nombre), date (format AAAA-MM ou AAAA), categorie (une valeur parmi: Flagship, Pliable, Gaming, "Milieu de gamme", "Entrée de gamme"), ecran, puce, ram, stockage, camera, batterie, os, prix (nombre en euros, estimation si besoin), statut ("Disponible" ou "Import / marché gris"), note (courte, peut être vide), source (nom du site consulté).`;
+
+  let found=0, added=0, error='';
+  try{
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1200,
+        system:'Tu réponds uniquement avec du JSON valide, sans aucun texte additionnel, sans balises markdown.',
+        messages:[{role:'user', content: prompt}],
+        tools:[{type:'web_search_20250305', name:'web_search'}]
+      })
+    });
+    const data = await response.json();
+    const textBlocks = (data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    const cleaned = textBlocks.replace(/```json|```/g,'').trim();
+    const jsonStart = cleaned.indexOf('[');
+    const jsonEnd = cleaned.lastIndexOf(']');
+    const parsed = JSON.parse(cleaned.slice(jsonStart, jsonEnd+1));
+    if(!Array.isArray(parsed)) throw new Error('format inattendu');
+    found = parsed.length;
+
+    const known = new Set(allPhones().map(p=>(p.marque+' '+p.modele).toLowerCase().trim()));
+    const newlyAdded = [];
+    parsed.forEach(item=>{
+      const key = (item.marque+' '+item.modele).toLowerCase().trim();
+      if(known.has(key) || !item.marque || !item.modele) return;
+      item.id = 'agent-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+      item.origin = 'agent';
+      item.foundAt = new Date().toLocaleDateString('fr-FR');
+      extras.push(item);
+      known.add(key);
+      newlyAdded.push(item);
+      added++;
+    });
+    try{ window.storage && window.storage.set('android-archive-ajouts', JSON.stringify(extras), false).catch(()=>{}); }catch(e){}
+
+    detectResults.innerHTML = newlyAdded.map(p=>`
+      <div class="result-card">
+        <div class="result-top"><b>${p.marque||''} ${p.modele||''}</b><span class="tag agent">🆕 ajouté</span></div>
+        <div class="result-meta">${p.date||p.annee||''} · ${p.categorie||''} · ${p.puce||''}</div>
+        <div class="result-src">Source : ${p.source||'non précisée'}</div>
+      </div>`).join('');
+    refresh();
+  }catch(err){
+    error = 'échec de la recherche ou réponse inexploitable';
+  }finally{
+    if(!manualBrand){ agentSettings.brandIndex = (agentSettings.brandIndex + 1) % ALL_BRANDS.length; }
+    agentSettings.lastRun = new Date().toISOString();
+    saveAgentSettings();
+    agentLog.push({at:agentSettings.lastRun, marque:brand, found, added, error});
+    saveAgentLog();
+    renderAgentStatus();
+    renderAgentLog();
+    detectBtn.disabled = false;
+    isScanning = false;
+  }
+}
+
+function loadAgentState(){
+  try{
+    if(!window.storage){ renderAgentStatus(); return; }
+    Promise.allSettled([
+      window.storage.get('agent-settings'),
+      window.storage.get('agent-log')
+    ]).then(([sRes,lRes])=>{
+      if(sRes.status==='fulfilled' && sRes.value && sRes.value.value){
+        agentSettings = Object.assign(agentSettings, JSON.parse(sRes.value.value));
+      }
+      if(lRes.status==='fulfilled' && lRes.value && lRes.value.value){
+        agentLog = JSON.parse(lRes.value.value);
+      }
+      agentToggle.checked = agentSettings.enabled;
+      agentIntervalSel.value = String(agentSettings.intervalHours);
+      renderAgentStatus();
+      renderAgentLog();
+      maybeAutoRun();
+    });
+  }catch(e){ renderAgentStatus(); }
+}
+loadAgentState();
+</script>
+</body>
+</html>
